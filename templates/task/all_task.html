@@ -1,0 +1,46 @@
+{% extends "task/task_base.html" %}
+{% block content %}
+<div class="row">
+         <form method="get" class="form-inline " style="float:right;">
+             <div class="md-form my-0">
+                 {{ taskFilter.form }}
+                 <button class="btn btn-primary mr-2" type="submit">Search</button>
+             </div>
+         </form>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Serial no</th>
+      <th scope="col">Title</th>
+      <th scope="col">More Details</th>
+      <th scope="col">Edit</th>
+      <th scope="col">Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for i in data1 %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ i.title }}</td>
+      <td><a class="btn btn-light" href="{% url 'details' i.id %}" role="button">Details</a></td>
+      <td><a class="btn btn-primary" href="{% url 'edit_task' i.id %}" role="button">Edit</a></td>
+      <td><a class="btn btn-danger" href="{% url 'delete_task' i.id %}" role="button">Delete</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<div>
+{% if data1.has_previous %}
+<a href="?page=1">First</a>
+<a href="?page={{ data1.previous_page_number }}">Previous</a>
+{% endif %}
+
+<span>Page {{ data1.number }} of {{ data1.paginator.num_pages }}</span>
+
+{% if data1.has_next %}
+<a href="?page={{ data1.next_page_number }}">Next</a>
+<a href="?page={{ data1.paginator.num_pages }}">Last</a>
+{% endif %}
+</div>
+{% endblock %}
